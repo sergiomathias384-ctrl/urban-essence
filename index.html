@@ -4104,14 +4104,47 @@ description:"Correa para varón."
 ];
 
 
+/* Seguridad: escapar texto antes de insertarlo en plantillas HTML. */
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g,character=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[character]);
+}
+
+function readStoredArray(key){
+try{
+const value=JSON.parse(localStorage.getItem(key)||"[]");
+return Array.isArray(value)?value:[];
+}catch(error){
+return [];
+}
+}
+
+function getFavoriteIds(){
+const validIds=new Set(products.map(product=>product.id));
+return readStoredArray("urbanEssenceFavorites")
+.filter(id=>Number.isSafeInteger(id)&&validIds.has(id));
+}
+
+function getSavedCart(){
+const validProducts=new Map(products.map(product=>[product.id,product]));
+return readStoredArray("urbanEssenceCart").reduce((items,item)=>{
+if(!item||!Number.isSafeInteger(item.id)||!Number.isSafeInteger(item.quantity)) return items;
+const product=validProducts.get(item.id);
+if(!product||product.stock<=0||product.limit<=0) return items;
+const quantity=Math.min(Math.max(1,item.quantity),product.stock,product.limit);
+const existing=items.find(saved=>saved.id===item.id);
+if(existing) existing.quantity=Math.min(existing.quantity+quantity,product.stock,product.limit);
+else items.push({id:item.id,quantity});
+return items;
+},[]);
+}
+
 /* =========================================================
    ESTADO
 ========================================================= */
 
-let cart =
-JSON.parse(
-localStorage.getItem("urbanEssenceCart")
-) || [];
+let cart = getSavedCart();
 
 let currentFilter = "Todos";
 
@@ -4350,11 +4383,7 @@ let filtered;
 if(currentFilter==="Favoritos"){
 
 const favorites =
-JSON.parse(
-localStorage.getItem(
-"urbanEssenceFavorites"
-)
-)||[];
+getFavoriteIds();
 
 filtered =
 products.filter(
@@ -4483,11 +4512,7 @@ return;
 
 
 const favorites =
-JSON.parse(
-localStorage.getItem(
-"urbanEssenceFavorites"
-)
-)||[];
+getFavoriteIds();
 
 
 filtered.forEach(product=>{
@@ -4564,19 +4589,19 @@ data-product-id="${product.id}">
 <div class="product-image">
 
 <img
-src="${product.image}"
-alt="${product.name} Urban Essence"
+src="${escapeHTML(product.image)}"
+alt="${escapeHTML(product.name)} Urban Essence"
 loading="lazy"
 onerror="imageError(this)">
 
 <div class="badge">
-${product.badge}
+${escapeHTML(product.badge)}
 </div>
 
 <button
 class="favorite ${favoriteActive?"active":""}"
 onclick="toggleFavorite(${product.id},this)"
-aria-label="Agregar ${product.name} a favoritos">
+aria-label="Agregar ${escapeHTML(product.name)} a favoritos">
 
 ${favoriteActive?"♥":"♡"}
 
@@ -4588,11 +4613,11 @@ ${favoriteActive?"♥":"♡"}
 <div class="product-info">
 
 <div class="product-category">
-${product.category}
+${escapeHTML(product.category)}
 </div>
 
 <div class="product-name">
-${product.name}
+${escapeHTML(product.name)}
 </div>
 
 <div>
@@ -4607,7 +4632,7 @@ ${stockText}
 
 <button
 onclick="openProductModal(${product.id})"
-aria-label="Ver ${product.name}">
+aria-label="Ver ${escapeHTML(product.name)}">
 
 👁️ Ver
 
@@ -4805,11 +4830,7 @@ showToast(
 function toggleFavorite(id,button){
 
 let favorites=
-JSON.parse(
-localStorage.getItem(
-"urbanEssenceFavorites"
-)
-)||[];
+getFavoriteIds();
 
 
 if(favorites.includes(id)){
@@ -4861,11 +4882,7 @@ JSON.stringify(favorites)
 function showFavorites(){
 
 const favorites=
-JSON.parse(
-localStorage.getItem(
-"urbanEssenceFavorites"
-)
-)||[];
+getFavoriteIds();
 
 
 if(favorites.length===0){
@@ -5111,15 +5128,15 @@ container.innerHTML+=`
 <div class="cart-item">
 
 <img
-src="${product.image}"
-alt="${product.name}"
+src="${escapeHTML(product.image)}"
+alt="${escapeHTML(product.name)}"
 loading="lazy"
 onerror="imageError(this)">
 
 <div>
 
 <h4>
-${product.name}
+${escapeHTML(product.name)}
 </h4>
 
 <div class="cart-price">
@@ -5387,18 +5404,18 @@ content.innerHTML=`
 
 <img
 class="modal-image"
-src="${product.image}"
-alt="${product.name} Urban Essence"
+src="${escapeHTML(product.image)}"
+alt="${escapeHTML(product.name)} Urban Essence"
 onerror="imageError(this)">
 
 <div class="modal-info">
 
 <div class="product-category">
-${product.category}
+${escapeHTML(product.category)}
 </div>
 
 <h2>
-${product.name}
+${escapeHTML(product.name)}
 </h2>
 
 <h3 style="
@@ -5411,7 +5428,7 @@ S/ ${product.price.toFixed(2)}
 </h3>
 
 <p>
-${product.description}
+${escapeHTML(product.description)}
 </p>
 
 <p style="margin-top:15px;">
