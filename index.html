@@ -6416,16 +6416,6 @@ JSON.stringify(cart)
 
 function showChristmasPromo(){
 
-let closedThisSession=false;
-
-try{
-closedThisSession=sessionStorage.getItem("ueChristmasPromoClosed")==="1";
-}catch(error){}
-
-if(closedThisSession){
-return;
-}
-
 const overlay=document.getElementById("christmasPromo");
 
 if(!overlay){
@@ -6449,10 +6439,6 @@ return;
 overlay.classList.remove("show");
 overlay.setAttribute("aria-hidden","true");
 document.body.style.overflow="";
-
-try{
-sessionStorage.setItem("ueChristmasPromoClosed","1");
-}catch(error){}
 
 }
 
