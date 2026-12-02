@@ -2631,11 +2631,223 @@ section:not(.hero),.mockup-footer{margin-left:0!important;}
         filter:brightness(.62) saturate(.95);
     }
 }
+
+/* PROMO NAVIDEÑA DE BIENVENIDA */
+.christmas-promo-overlay{
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    background:rgba(0,0,0,.82);
+    backdrop-filter:blur(5px);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .25s ease,visibility .25s ease;
+}
+.christmas-promo-overlay.show{
+    opacity:1;
+    visibility:visible;
+}
+.christmas-promo-card{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    width:min(900px,100%);
+    min-height:420px;
+    overflow:hidden;
+    border:1px solid var(--gold);
+    border-radius:18px;
+    background:#101010;
+    color:#fff;
+    box-shadow:0 25px 90px rgba(0,0,0,.7);
+    transform:translateY(12px) scale(.98);
+    transition:transform .25s ease;
+}
+.christmas-promo-overlay.show .christmas-promo-card{
+    transform:translateY(0) scale(1);
+}
+.christmas-promo-image{
+    min-height:420px;
+    overflow:hidden;
+}
+.christmas-promo-image img{
+    display:block;
+    width:100%;
+    height:100%;
+    min-height:420px;
+    object-fit:cover;
+    object-position:center;
+}
+.christmas-promo-copy{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:48px 40px;
+    text-align:center;
+    background:radial-gradient(circle at top,rgba(212,175,55,.13),transparent 58%),#101010;
+}
+.christmas-promo-kicker{
+    margin-bottom:10px;
+    color:var(--gold-light);
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+.christmas-promo-title{
+    color:#f5e7b3;
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:clamp(32px,5vw,48px);
+    line-height:1.05;
+}
+.christmas-promo-discount{
+    margin:12px 0 8px;
+    color:var(--gold-light);
+    font-size:clamp(54px,8vw,76px);
+    font-weight:900;
+    line-height:1;
+    letter-spacing:-2px;
+    text-shadow:0 0 28px rgba(212,175,55,.25);
+}
+.christmas-promo-description{
+    max-width:350px;
+    margin:8px 0 22px;
+    color:#eee;
+    font-size:17px;
+    line-height:1.55;
+}
+.christmas-promo-cta{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:48px;
+    padding:13px 24px;
+    border:1px solid var(--gold);
+    border-radius:999px;
+    background:var(--gold);
+    color:#090909;
+    font-weight:bold;
+    text-decoration:none;
+    transition:background .2s ease,transform .2s ease;
+}
+.christmas-promo-cta:hover{
+    transform:translateY(-2px);
+    background:var(--gold-light);
+}
+.christmas-promo-note{
+    margin-top:13px;
+    color:#aaa;
+    font-size:12px;
+    line-height:1.4;
+}
+.christmas-promo-close{
+    position:absolute;
+    top:12px;
+    right:12px;
+    z-index:2;
+    display:grid;
+    width:42px;
+    height:42px;
+    place-items:center;
+    border:1px solid rgba(212,175,55,.75);
+    border-radius:50%;
+    background:rgba(0,0,0,.8);
+    color:#fff;
+    font-size:28px;
+    line-height:1;
+    cursor:pointer;
+}
+.christmas-promo-close:hover{
+    background:var(--gold);
+    color:#090909;
+}
+@media(max-width:620px){
+    .christmas-promo-overlay{padding:14px;}
+    .christmas-promo-card{
+        grid-template-columns:1fr;
+        width:min(430px,100%);
+        max-height:90vh;
+        overflow-y:auto;
+    }
+    .christmas-promo-image,
+    .christmas-promo-image img{
+        min-height:0;
+        height:clamp(190px,34vh,270px);
+    }
+    .christmas-promo-copy{padding:24px 22px 28px;}
+    .christmas-promo-kicker{font-size:11px;letter-spacing:2.5px;}
+    .christmas-promo-title{font-size:36px;}
+    .christmas-promo-discount{font-size:60px;}
+    .christmas-promo-description{font-size:15px;margin:7px 0 17px;}
+}
+
 </style>
 
 </head>
 
 <body>
+
+<div
+class="christmas-promo-overlay"
+id="christmasPromo"
+aria-hidden="true">
+
+<section
+class="christmas-promo-card"
+role="dialog"
+aria-modal="true"
+aria-labelledby="christmasPromoTitle">
+
+<button
+class="christmas-promo-close"
+type="button"
+onclick="closeChristmasPromo()"
+aria-label="Cerrar promoción">
+
+×
+
+</button>
+
+<div class="christmas-promo-image">
+<img
+src="hero-collage-v2.webp"
+alt="Billetera y correa Urban Essence, combo de regalo navideño">
+</div>
+
+<div class="christmas-promo-copy">
+
+<p class="christmas-promo-kicker">Especial de Navidad</p>
+
+<h2 class="christmas-promo-title" id="christmasPromoTitle">
+¡El descuentazo!
+</h2>
+
+<div class="christmas-promo-discount">10% OFF</div>
+
+<p class="christmas-promo-description">
+Lleva una billetera, de varón o mujer, y una correa. ¡El descuento se aplica al combo!
+</p>
+
+<a
+href="#productos"
+class="christmas-promo-cta"
+onclick="closeChristmasPromo()">
+
+ELEGIR MI COMBO
+
+</a>
+
+<p class="christmas-promo-note">
+Promoción válida al comprar juntos una billetera y una correa.
+</p>
+
+</div>
+</section>
+</div>
 
 <header>
 
@@ -6202,6 +6414,49 @@ JSON.stringify(cart)
 );
 
 
+function showChristmasPromo(){
+
+let closedThisSession=false;
+
+try{
+closedThisSession=sessionStorage.getItem("ueChristmasPromoClosed")==="1";
+}catch(error){}
+
+if(closedThisSession){
+return;
+}
+
+const overlay=document.getElementById("christmasPromo");
+
+if(!overlay){
+return;
+}
+
+overlay.classList.add("show");
+overlay.setAttribute("aria-hidden","false");
+document.body.style.overflow="hidden";
+
+}
+
+function closeChristmasPromo(){
+
+const overlay=document.getElementById("christmasPromo");
+
+if(!overlay){
+return;
+}
+
+overlay.classList.remove("show");
+overlay.setAttribute("aria-hidden","true");
+document.body.style.overflow="";
+
+try{
+sessionStorage.setItem("ueChristmasPromoClosed","1");
+}catch(error){}
+
+}
+
+
 /* =========================================================
    INICIALIZACIÓN
 ========================================================= */
@@ -6219,6 +6474,24 @@ updateCart();
 setupSocialLinks();
 
 createBackToTop();
+
+window.setTimeout(showChristmasPromo,650);
+
+const promoOverlay=document.getElementById("christmasPromo");
+
+if(promoOverlay){
+promoOverlay.addEventListener("click",function(event){
+if(event.target===promoOverlay){
+closeChristmasPromo();
+}
+});
+}
+
+document.addEventListener("keydown",function(event){
+if(event.key==="Escape"){
+closeChristmasPromo();
+}
+});
 
 });
 
